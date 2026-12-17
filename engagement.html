@@ -160,6 +160,18 @@ body{
 }
 .seal{box-shadow:0 0 0 3px #d7bd8d,0 0 0 5px #fff4d9}
 
+
+/* WEDDING SONG CONTROL */
+#musicToggle{
+ position:fixed;right:16px;top:16px;z-index:30;
+ border:1px solid #d9bd87;border-radius:24px;
+ padding:10px 14px;background:linear-gradient(135deg,#fffaf3,#ead8b4);
+ color:#513956;font:12px Arial,sans-serif;letter-spacing:.04em;
+ box-shadow:0 4px 16px #09060e55;display:none;cursor:pointer;
+}
+#musicToggle.visible{display:block}
+#musicToggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
 </style>
 
 <meta name="description" content="Engagement & Sagan of Antarjot Singh and Simranjeet Kaur, Friday 5 February 2027 at 7 PM onwards.">
@@ -181,6 +193,8 @@ body{
 
 </head>
 <body>
+<audio id="weddingSong" src="wedding-song.mp3" preload="auto" playsinline></audio>
+<button id="musicToggle" type="button" aria-pressed="false" aria-label="Turn wedding music on">♫ Music: OFF</button>
 <div id="petals" aria-hidden="true"></div>
 <section id="opening">
  <div class="opening-inner" id="openingInner">
@@ -241,11 +255,32 @@ body{
   });
  }
  function reveal(page){page.classList.add('reveal');prepare(page)}
+ const song=document.getElementById('weddingSong');
+ const musicToggle=document.getElementById('musicToggle');
+ let musicOn=false;
+ function updateMusicButton(){
+  musicToggle.textContent=musicOn?'♫ Music: ON':'♫ Music: OFF';
+  musicToggle.setAttribute('aria-pressed',musicOn?'true':'false');
+  musicToggle.setAttribute('aria-label',musicOn?'Turn wedding music off':'Turn wedding music on');
+ }
+ async function startSong(){
+  try{await song.play();musicOn=true;}
+  catch(error){musicOn=false;}
+  updateMusicButton();
+ }
+ musicToggle.addEventListener('click',async()=>{
+  if(musicOn){song.pause();musicOn=false;updateMusicButton();}
+  else{await startSong();}
+ });
+ song.addEventListener('pause',()=>{if(!song.ended){musicOn=false;updateMusicButton();}});
+ song.addEventListener('ended',()=>{musicOn=false;updateMusicButton();});
  const envelope=document.getElementById('envelopeButton');
  envelope.addEventListener('click',()=>{
   const opener=document.getElementById('openingInner');if(opener.classList.contains('opened'))return;
   opener.classList.add('opened');envelope.disabled=true;
-  setTimeout(()=>{
+  
+   musicToggle.classList.add('visible');
+   startSong();setTimeout(()=>{
    document.getElementById('invitation').classList.add('show');
    const first=document.getElementById('welcome');reveal(first);
    first.scrollIntoView({behavior:reduced?'auto':'smooth'});
