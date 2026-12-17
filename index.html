@@ -73,6 +73,93 @@ button{font:inherit}
 @media(min-width:650px){.event-grid.two{grid-template-columns:1fr 1fr}.page-card{min-height:610px}}
 @media(max-width:380px){.page{padding-left:10px;padding-right:10px}.page-card{padding-left:17px;padding-right:17px}.page h2{font-size:clamp(29px,8vw,38px)}.names{font-size:clamp(29px,8vw,36px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal-line{opacity:1;transform:none}}
+
+/* LASER-CUT PAPER FINISH */
+body{
+ background:
+  radial-gradient(ellipse at 50% 12%,#493653 0%,#30223b 48%,#1d1426 100%);
+}
+.page-card{
+ background:
+  radial-gradient(circle at 10px 10px, transparent 0 5px, #fffdf9 5.5px) 0 0/20px 20px,
+  linear-gradient(145deg,#fffefa,#f8f1fa);
+ border:1px solid #d4b77f;
+ box-shadow:0 22px 58px #09060e70, inset 0 0 0 5px #fffdf9, inset 0 0 0 6px #d9c49e;
+ isolation:isolate;
+}
+.page-card:before{
+ inset:13px;
+ border:1px solid #c7a56e;
+ background:
+  radial-gradient(circle at 0 0, transparent 0 9px, #c7a56e 9.5px 10.5px, transparent 11px),
+  radial-gradient(circle at 100% 0, transparent 0 9px, #c7a56e 9.5px 10.5px, transparent 11px),
+  radial-gradient(circle at 0 100%, transparent 0 9px, #c7a56e 9.5px 10.5px, transparent 11px),
+  radial-gradient(circle at 100% 100%, transparent 0 9px, #c7a56e 9.5px 10.5px, transparent 11px);
+ pointer-events:none;
+ z-index:-1;
+}
+.page-card:after{
+ content:"✥";
+ top:20px;
+ font-size:18px;
+ color:#b58b4e;
+ text-shadow:0 1px 0 #fff;
+}
+.page-card .kicker:before,.page-card .kicker:after{
+ content:"❧";
+ color:#b58b4e;
+ font-size:17px;
+ margin:0 9px;
+}
+.page-card .gold-line{
+ height:3px;
+ background:linear-gradient(90deg,transparent,#b58b4e 20%,#ead8b4 50%,#b58b4e 80%,transparent);
+ position:relative;
+}
+.page-card .gold-line:after{
+ content:"◇";
+ position:absolute;
+ left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ background:#fffaf5;
+ color:#b58b4e;
+ padding:0 7px;
+ font-size:13px;
+}
+.event{
+ border:1px solid #d5bd92;
+ outline:1px solid #ead8b4;
+ outline-offset:3px;
+ background:linear-gradient(135deg,#fbf7fc,#f1e9f4);
+ box-shadow:inset 0 0 0 1px #fff;
+}
+#opening:before{
+ inset:13px;
+ border:1px solid #b58b4e99;
+ box-shadow:inset 0 0 0 7px #b58b4e10;
+}
+.opening-inner:before,.opening-inner:after{
+ content:"❧";
+ position:absolute;
+ color:#d9bd87;
+ font-size:42px;
+ opacity:.8;
+}
+.opening-inner:before{left:0;top:20px;transform:rotate(-35deg)}
+.opening-inner:after{right:0;bottom:15px;transform:rotate(145deg)}
+.envelope{
+ background:
+  linear-gradient(135deg,transparent 48.8%,#e8d3a9 49.5%,transparent 50.2%),
+  linear-gradient(45deg,transparent 48.8%,#e8d3a9 49.5%,transparent 50.2%),
+  linear-gradient(145deg,#a88bb9,#715486);
+}
+.envelope:before{
+ background:
+  linear-gradient(32deg,transparent 49%,#e4c995 49.7%,#e4c995 50.3%,transparent 51%),
+  linear-gradient(-32deg,transparent 49%,#e4c995 49.7%,#e4c995 50.3%,transparent 51%);
+}
+.seal{box-shadow:0 0 0 3px #d7bd8d,0 0 0 5px #fff4d9}
+
 </style>
 </head>
 <body>
@@ -94,7 +181,7 @@ button{font:inherit}
   <div class="kicker">With the blessings of our families</div><div class="ornament">✧</div>
   <p>Joyfully invite you<br>to celebrate the wedding of</p>
   <div class="names">Antarjot Singh</div><p style="font-size:13px;color:#81748a">Son of Varinder Kaur &amp; Daljit Singh</p>
-  <div class="ornament">weds</div><div class="names">Simranjeet Kaur</div>
+  <div class="ornament">WEDS</div><div class="names">Simranjeet Kaur</div>
   <div class="gold-line"></div><p class="date">5 — 7 FEBRUARY 2027</p>
   <div class="footer-note">Your presence will make our celebration complete</div><div class="page-number">01 / 05</div>
  </div><button class="down-arrow" type="button" aria-label="Scroll to next slide" data-next="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></section>
