@@ -53,7 +53,7 @@ button{font:inherit}
 .event span{display:block;font:12px/1.65 Arial,sans-serif;color:#5d5264;letter-spacing:.02em;overflow-wrap:anywhere}
 .footer-note{font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#81748a;margin-top:18px;width:100%}
 .page-number{font:10px Arial,sans-serif;letter-spacing:.18em;color:#9b8058;margin-top:20px}
-.reveal-line{display:block;width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;opacity:0;transform:translateY(13px);animation:lineIn .65s cubic-bezier(.2,.7,.2,1) var(--delay,0s) forwards}
+.reveal-line{display:block;width:100%;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;opacity:0;transform:translateY(13px);animation:lineIn .72s cubic-bezier(.2,.7,.2,1) var(--delay,0s) both}
 @keyframes lineIn{to{opacity:1;transform:translateY(0)}}
 .page .page-card{opacity:0}
 .page.reveal .page-card{opacity:1}
@@ -92,9 +92,9 @@ button{font:inherit}
 <main id="invitation">
  <section class="page" data-motion="welcome" id="welcome"><div class="page-card">
   <div class="kicker">With the blessings of our families</div><div class="ornament">✧</div>
-  <p>Joyfully invite you to celebrate the wedding of</p>
+  <p>Joyfully invite you<br>to celebrate the wedding of</p>
   <div class="names">Antarjot Singh</div><p style="font-size:13px;color:#81748a">Son of Varinder Kaur &amp; Daljit Singh</p>
-  <div class="ornament">and</div><div class="names">Simranjeet Kaur</div>
+  <div class="ornament">weds</div><div class="names">Simranjeet Kaur</div>
   <div class="gold-line"></div><p class="date">5 — 7 FEBRUARY 2027</p>
   <div class="footer-note">Your presence will make our celebration complete</div><div class="page-number">01 / 05</div>
  </div><button class="down-arrow" type="button" aria-label="Scroll to next slide" data-next="engagement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></section>
@@ -102,13 +102,13 @@ button{font:inherit}
   <div class="kicker">The celebrations begin</div><h2>Engagement<br>&amp; Sagan</h2><div class="ornament">✦</div>
   <p class="date">FRIDAY · 5 FEBRUARY 2027</p>
   <div class="event-grid"><div class="event"><strong>7:00 PM onwards</strong><span>Five Elements by Sandoz<br>Janakpuri</span></div></div>
-  <p>Join us for an evening of blessings, joy and togetherness.</p><div class="page-number">02 / 05</div>
+  <p>Join us for an evening<br>of blessings, joy<br>and togetherness.</p><div class="page-number">02 / 05</div>
  </div><button class="down-arrow" type="button" aria-label="Scroll to next slide" data-next="mehndi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></section>
  <section class="page" data-motion="mehndi" id="mehndi"><div class="page-card">
   <div class="kicker">An evening of colour &amp; music</div><h2>Mehndi Night</h2><div class="ornament">❧</div>
   <p class="date">SATURDAY · 6 FEBRUARY 2027</p>
   <div class="event-grid"><div class="event"><strong>7:00 PM onwards</strong><span>Guru Nanak Enclave<br>Street No. 21</span></div></div>
-  <p>Come celebrate with music, laughter and beautiful memories.</p><div class="page-number">03 / 05</div>
+  <p>Come celebrate with music,<br>laughter and beautiful memories.</p><div class="page-number">03 / 05</div>
  </div><button class="down-arrow" type="button" aria-label="Scroll to next slide" data-next="wedding"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button></section>
  <section class="page" data-motion="wedding" id="wedding"><div class="page-card">
   <div class="kicker">The auspicious wedding day</div><h2>Wedding Day</h2><div class="ornament">✧</div>
@@ -146,7 +146,7 @@ button{font:inherit}
    const original=el.innerHTML;const parts=original.split(/<br\s*\/?>/i);el.innerHTML='';
    parts.forEach(part=>{
     const span=document.createElement('span');span.className='reveal-line';span.innerHTML=part.trim()||'&nbsp;';
-    span.style.setProperty('--delay',delay+'s');el.appendChild(span);delay+=.24;
+    span.style.setProperty('--delay',delay+'s');el.appendChild(span);delay+=.42;
    });
   });
  }
